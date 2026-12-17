@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emko Santral — Giriş Yap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0a0a0a;
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .input-shell {
+      border: 1px solid #242429;
+      border-radius: 9px;
+      background: #121215;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: #4f5bff;
+      background: #141418;
+      box-shadow: 0 0 0 3px rgba(79, 91, 255, 0.18);
+    }
+
+    .input-shell.has-error {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+
+    .input-shell input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 14px;
+      color: #f4f4f5;
+    }
+
+    .input-shell input::placeholder {
+      color: #6b7280;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f4f4f5;
+      -webkit-box-shadow: 0 0 0px 1000px #121215 inset;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #3f4af8 0%, #313be2 100%);
+      color: #f4f4f5;
+      border: none;
+      border-radius: 9px;
+      box-shadow: 0 8px 20px -10px rgba(55, 65, 242, 0.65);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0.5px);
+    }
+
+    .showcase-card {
+      background-color: #343be6;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.45) 0%, rgba(52, 59, 230, 0) 52%),
+        linear-gradient(145deg, #3a42ef 0%, #3037df 55%, #282fd0 100%);
+    }
+
+    .dark-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 1px solid #32323a;
+      border-radius: 4px;
+      background: #121215;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dark-checkbox:checked {
+      background: #3f4af8;
+      border-color: #3f4af8;
+    }
+
+    .dark-checkbox:checked::before {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 1.8px solid #f4f4f5;
+      border-bottom: 1.8px solid #f4f4f5;
+      transform: rotate(-45deg) translate(0.5px, -0.5px);
+    }
+
+    .dash-frame {
+      box-shadow: 0 28px 60px -18px rgba(10, 12, 42, 0.6);
+    }
+
+    .float-card {
+      box-shadow: 0 24px 50px -12px rgba(6, 8, 28, 0.72);
+    }
+
+    .toast {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+    .toast-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes topShimmer {
+      0% { transform: scaleX(0); opacity: 1; }
+      70% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+
+    @keyframes enterUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes dashFloatIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes gaugePopIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes sparkDraw {
+      from { stroke-dashoffset: 180; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes arcReveal {
+      from {
+        opacity: 0;
+        transform: rotate(-18deg) scale(0.96);
+        transform-origin: 80px 82px;
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+        transform-origin: 80px 82px;
+      }
+    }
+
+    @keyframes viewSlideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes viewSlideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes viewSlideOutLeft {
+      from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(-14px) scale(0.985);
+      }
+    }
+
+    @keyframes viewSlideOutRight {
+      from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(14px) scale(0.985);
+      }
+    }
+
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalSheetIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .top-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #3b46f6, #818cf8, #60a5fa);
+      animation: topShimmer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    .anim-enter {
+      opacity: 0;
+      animation: enterUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .auth-view.suppress-enter-up .anim-enter {
+      opacity: 1;
+      animation: none;
+    }
+
+    .showcase-card {
+      animation: cardReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+    }
+
+    .dash-frame {
+      animation: dashFloatIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.24s backwards;
+    }
+
+    .float-card {
+      animation: gaugePopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.42s backwards;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .spark-line {
+      stroke-dasharray: 180;
+      animation: sparkDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+    }
+
+    .gauge-arcs {
+      animation: arcReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s backwards;
+    }
+
+    .view-in-right {
+      animation: viewSlideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .view-in-left {
+      animation: viewSlideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .view-out-left {
+      animation: viewSlideOutLeft 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+    }
+
+    .view-out-right {
+      animation: viewSlideOutRight 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+    }
+
+    .modal-open {
+      animation: modalBackdropIn 0.2s ease both;
+    }
+
+    .modal-open > div {
+      animation: modalSheetIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden bg-[#0a0a0a] text-[#f4f4f5] m-0 p-0">
+  <div class="top-progress" aria-hidden="true"></div>
+
+  <main class="relative w-full min-h-[100dvh] bg-[#0a0a0a] grid grid-cols-1 lg:grid-cols-2">
+
+    <section class="relative overflow-hidden min-h-[100dvh] min-w-0 bg-[#0a0a0a] flex flex-col justify-between px-6 pt-7 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-12 sm:py-9 lg:px-14 lg:py-9">
+      <div class="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-[280px] opacity-60" style="background: radial-gradient(ellipse 80% 70% at 50% -20%, rgba(63, 74, 248, 0.28) 0%, rgba(10, 10, 10, 0) 75%);" aria-hidden="true"></div>
+
+      <header class="anim-enter relative z-10 flex items-center justify-center lg:justify-start gap-3" style="--d: 40ms;">
+        <img src="data:image/png;base64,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" alt="Emko Santral Logo" class="h-10 sm:h-11 w-auto object-contain shrink-0 select-none">
+        <div class="flex flex-col leading-none">
+          <span class="text-[20px] font-semibold tracking-[-0.025em] text-[#f4f4f5]">Emko Santral</span>
+        </div>
+      </header>
+
+      <div class="relative z-10 w-full max-w-[400px] lg:max-w-[390px] mx-auto my-auto py-6 sm:py-8 lg:py-4">
+
+        <div id="view-signin" class="auth-view">
+          <div class="anim-enter text-center mb-7" style="--d: 110ms;">
+            <h1 class="text-[28px] sm:text-[31px] font-semibold tracking-[-0.025em] text-[#f4f4f5] leading-tight mb-2">
+              Tekrar Hoş Geldiniz
+            </h1>
+            <p class="text-[13.5px] text-[#8a8f98] leading-relaxed">
+              Hesabınıza erişmek için e-posta ve şifrenizi girin.
+            </p>
+          </div>
+
+          <form id="signin-form" novalidate class="space-y-4">
+            <div class="anim-enter" style="--d: 180ms;">
+              <label for="signin-email" class="block text-[12.5px] font-medium text-[#d4d4d8] mb-1.5">
+                E-posta
+              </label>
+              <div class="input-shell h-[48px] lg:h-[44px] px-4 lg:px-3.5 flex items-center">
+                <input
+                  id="signin-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="ornek@emkosantral.com"
+                />
+              </div>
+              <p id="signin-email-error" class="hidden mt-1.5 text-[12px] text-red-400"></p>
+            </div>
+
+            <div class="anim-enter" style="--d: 240ms;">
+              <label for="signin-password" class="block text-[12.5px] font-medium text-[#d4d4d8] mb-1.5">
+                Şifre
+              </label>
+              <div class="input-shell h-[48px] lg:h-[44px] px-4 lg:px-3.5 flex items-center gap-2">
+                <input
+                  id="signin-password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Şifrenizi girin"
+                />
+                <button
+                  type="button"
+                  id="toggle-signin-password"
+                  class="text-[#71717a] hover:text-[#e4e4e7] transition-colors p-1 -mr-1 focus:outline-none shrink-0"
+                  aria-label="Şifreyi göster veya gizle"
+                >
+                  <svg id="eye-icon-signin" class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                    <line x1="2" x2="22" y1="2" y2="22" />
+                  </svg>
+                </button>
+              </div>
+              <p id="signin-password-error" class="hidden mt-1.5 text-[12px] text-red-400"></p>
+            </div>
+
+            <div class="anim-enter flex items-center justify-between pt-0.5 text-[12.5px]" style="--d: 290ms;">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-[#8a8f98] hover:text-[#d4d4d8] select-none">
+                <input id="remember-me" type="checkbox" class="dark-checkbox" />
+                <span>Beni Hatırla</span>
+              </label>
+              <button
+                type="button"
+                id="go-forgot"
+                class="font-medium text-[#6d78ff] hover:text-[#8b94ff] hover:underline focus:outline-none"
+              >
+                Şifremi Unuttum?
+              </button>
+            </div>
+
+            <div class="anim-enter pt-1" style="--d: 340ms;">
+              <button
+                type="submit"
+                class="btn-primary w-full h-[48px] lg:h-[44px] text-[14px] font-medium flex items-center justify-center"
+              >
+                Giriş Yap
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="view-forgot" class="auth-view hidden">
+          <div class="text-center mb-7">
+            <h1 class="text-[28px] sm:text-[30px] font-semibold tracking-[-0.025em] text-[#f4f4f5] leading-tight mb-2">
+              Şifre Sıfırlama
+            </h1>
+            <p class="text-[13.5px] text-[#8a8f98] leading-relaxed">
+              Kayıtlı e-posta adresinizi girin, size sıfırlama bağlantısı gönderelim.
+            </p>
+          </div>
+
+          <form id="forgot-form" novalidate class="space-y-4">
+            <div>
+              <label for="forgot-email" class="block text-[12.5px] font-medium text-[#d4d4d8] mb-1.5">
+                E-posta
+              </label>
+              <div class="input-shell h-[48px] lg:h-[44px] px-4 lg:px-3.5 flex items-center">
+                <input id="forgot-email" type="email" placeholder="ornek@emkosantral.com" />
+              </div>
+              <p id="forgot-email-error" class="hidden mt-1.5 text-[12px] text-red-400"></p>
+            </div>
+
+            <div class="pt-1">
+              <button type="submit" class="btn-primary w-full h-[48px] lg:h-[44px] text-[14px] font-medium">
+                Sıfırlama Bağlantısı Gönder
+              </button>
+            </div>
+          </form>
+
+          <p class="mt-6 text-center text-[12.5px] text-[#8a8f98]">
+            <button
+              type="button"
+              id="back-to-signin-from-forgot"
+              class="font-medium text-[#6d78ff] hover:text-[#8b94ff] hover:underline focus:outline-none inline-flex items-center gap-1"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+              Giriş ekranına dön
+            </button>
+          </p>
+        </div>
+
+      </div>
+
+      <footer class="anim-enter flex items-center justify-between gap-4 text-[11.5px] text-[#6b7280] pt-4" style="--d: 420ms;">
+        <span>Telif Hakkı © 2026 Emko Santral.</span>
+        <button
+          type="button"
+          id="open-privacy"
+          class="hover:text-[#d4d4d8] transition-colors focus:outline-none"
+        >
+          Gizlilik Politikası
+        </button>
+      </footer>
+    </section>
+
+    <aside class="hidden lg:flex min-w-0 min-h-[100dvh] bg-[#0a0a0a] p-6">
+      <div class="showcase-card relative w-full rounded-[22px] overflow-hidden flex flex-col justify-between p-8 sm:p-11 lg:p-12">
+
+        <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.07]" viewBox="0 0 600 760" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="130" cy="40" r="140" fill="none" stroke="#ffffff" stroke-width="48" />
+          <rect x="330" y="-20" width="160" height="220" rx="8" fill="#ffffff" fill-opacity="0.35" />
+          <rect x="460" y="210" width="180" height="220" rx="8" fill="#ffffff" fill-opacity="0.22" />
+          <circle cx="480" cy="700" r="150" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="6 8" />
+          <rect x="30" y="610" width="140" height="170" rx="12" fill="#ffffff" fill-opacity="0.22" />
+        </svg>
+
+        <div class="anim-enter relative z-10 max-w-[460px] mb-8 lg:mb-10" style="--d: 160ms;">
+          <h2 class="text-[28px] sm:text-[34px] lg:text-[38px] font-medium tracking-[-0.025em] leading-[1.18] text-[#f4f4f5] mb-3.5">
+            Ekibinizi ve santralinizi<br />kolayca yönetin.
+          </h2>
+          <p class="text-[13.5px] sm:text-[14.5px] text-white/75 leading-relaxed">
+            Santral panelinize giriş yapın, çağrı trafiğinizi ve ekibinizi tek merkezden yönetin.
+          </p>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[540px] mx-auto mt-auto pb-2">
+
+          <div class="dash-frame w-[92%] sm:w-[90%] rounded-[14px] bg-[#0e0e11] border border-[#26262e] p-3.5 sm:p-4 text-[#f4f4f5]">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-h-[102px] rounded-[12px] border border-white/10 bg-gradient-to-br from-[#635BFF] via-[#4f46e5] to-[#3730a3] p-3.5 shadow-lg shadow-indigo-950/20">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] font-medium text-white/80">Toplam Çağrı</span>
+                  <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-white/15 text-white">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.74a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/></svg>
+                  </span>
+                </div>
+                <div class="mt-2 flex items-end justify-between gap-2">
+                  <span class="text-[22px] font-semibold leading-none tracking-tight text-white tabular-nums">18.934</span>
+                  <span class="rounded-full bg-white/15 px-2 py-1 text-[8px] font-medium text-white">↑ 12%</span>
+                </div>
+                <div class="mt-1.5 text-[8px] text-white/70">aylık</div>
+              </div>
+
+              <div class="min-h-[102px] rounded-[12px] border border-[#292933] bg-[#15151b] p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] font-medium text-[#a1a1aa]">Aktif Dahili</span>
+                  <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-300">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                </div>
+                <div class="mt-2 text-[22px] font-semibold leading-none tracking-tight text-[#f4f4f5] tabular-nums">142</div>
+                <div class="mt-2 inline-flex items-center gap-1 text-[8px]">
+                  <span class="font-medium text-emerald-400">↑ 8%</span>
+                  <span class="text-[#71717a]">geçen aya göre</span>
+                </div>
+              </div>
+
+              <div class="min-h-[102px] rounded-[12px] border border-[#292933] bg-[#15151b] p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] font-medium text-[#a1a1aa]">Yanıt Süresi</span>
+                  <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-sky-400/10 text-sky-300">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                </div>
+                <div class="mt-2 text-[19px] font-semibold leading-none tracking-tight text-[#f4f4f5] tabular-nums">00:01:24</div>
+                <div class="mt-2 inline-flex items-center gap-1 text-[8px]">
+                  <span class="font-medium text-emerald-400">↑ 5%</span>
+                  <span class="text-[#71717a]">daha hızlı</span>
+                </div>
+              </div>
+
+              <div class="min-h-[102px] rounded-[12px] border border-[#292933] bg-[#15151b] p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[9.5px] font-medium text-[#e4e4e7]">Çağrı Özeti</span>
+                  <span class="rounded-md border border-[#30303a] bg-[#1d1d25] px-1.5 py-0.5 text-[7.5px] text-[#a1a1aa]">Haftalık</span>
+                </div>
+                <div class="mt-2 flex h-[38px] items-end justify-between gap-2 px-1" aria-hidden="true">
+                  <div class="h-[38%] w-full rounded-t-[3px] bg-[#373746]"></div>
+                  <div class="h-[62%] w-full rounded-t-[3px] bg-[#4f46e5]"></div>
+                  <div class="h-[85%] w-full rounded-t-[3px] bg-gradient-to-t from-[#4f46e5] to-[#a5b4fc]"></div>
+                  <div class="h-[52%] w-full rounded-t-[3px] bg-[#373746]"></div>
+                </div>
+                <div class="mt-1 flex justify-between px-0.5 text-[7.5px] text-[#71717a]">
+                  <span>Pzt</span><span>Çar</span><span>Cum</span><span>Paz</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 overflow-hidden rounded-[12px] border border-[#292933] bg-[#121216]">
+              <div class="flex items-center justify-between border-b border-[#24242d] px-3.5 py-3">
+                <div>
+                  <div class="text-[10px] font-semibold text-[#f4f4f5]">Son Çağrı Kayıtları</div>
+                  <div class="mt-0.5 text-[8px] text-[#71717a]">Birim ve temsilci bilgileri</div>
+                </div>
+                <span class="rounded-full border border-[#30303a] bg-[#1b1b22] px-2 py-1 text-[7.5px] text-[#a1a1aa]">Önizleme</span>
+              </div>
+              <div class="px-2.5 py-2">
+                <div class="grid grid-cols-[minmax(0,1fr)_42px_82px] items-center gap-2 px-2 pb-1.5 text-[7.5px] font-medium uppercase tracking-[0.08em] text-[#71717a]">
+                  <span>Birim / Temsilci</span><span class="text-right">Süre</span><span class="text-right">Durum</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="grid grid-cols-[minmax(0,1fr)_42px_82px] items-center gap-2 rounded-[9px] px-2 py-1.5 transition-colors hover:bg-white/[0.03]">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-[8px] font-semibold text-indigo-300">FC</span>
+                      <div class="min-w-0">
+                        <div class="flex min-w-0 items-center gap-1.5"><span class="shrink-0 text-[7px] text-[#71717a]">#EMK-4821</span><span class="truncate text-[9px] font-medium text-[#e4e4e7]">Müşteri Destek</span></div>
+                        <div class="mt-0.5 truncate text-[8px] text-[#8a8f98]">Furkan Çiftçi</div>
+                      </div>
+                    </div>
+                    <span class="text-right text-[8.5px] font-medium tabular-nums text-[#c4c4cc]">03:14</span>
+                    <span class="justify-self-end inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-1 text-[7px] font-medium text-emerald-400"><span class="h-1 w-1 rounded-full bg-emerald-400"></span>Yanıtlandı</span>
+                  </div>
+                  <div class="grid grid-cols-[minmax(0,1fr)_42px_82px] items-center gap-2 rounded-[9px] px-2 py-1.5 transition-colors hover:bg-white/[0.03]">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-[8px] font-semibold text-sky-300">HF</span>
+                      <div class="min-w-0">
+                        <div class="flex min-w-0 items-center gap-1.5"><span class="shrink-0 text-[7px] text-[#71717a]">#EMK-4820</span><span class="truncate text-[9px] font-medium text-[#e4e4e7]">Müşteri Destek</span></div>
+                        <div class="mt-0.5 truncate text-[8px] text-[#8a8f98]">Hasan Filik</div>
+                      </div>
+                    </div>
+                    <span class="text-right text-[8.5px] font-medium tabular-nums text-[#c4c4cc]">01:42</span>
+                    <span class="justify-self-end inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-1.5 py-1 text-[7px] font-medium text-amber-300"><span class="h-1 w-1 rounded-full bg-amber-300"></span>Beklemede</span>
+                  </div>
+                  <div class="grid grid-cols-[minmax(0,1fr)_42px_82px] items-center gap-2 rounded-[9px] px-2 py-1.5 transition-colors hover:bg-white/[0.03]">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-[8px] font-semibold text-violet-300">EM</span>
+                      <div class="min-w-0">
+                        <div class="flex min-w-0 items-center gap-1.5"><span class="shrink-0 text-[7px] text-[#71717a]">#EMK-4819</span><span class="truncate text-[9px] font-medium text-[#e4e4e7]">Teknik Servis</span></div>
+                        <div class="mt-0.5 truncate text-[8px] text-[#8a8f98]">Eyser Mert</div>
+                      </div>
+                    </div>
+                    <span class="text-right text-[8.5px] font-medium tabular-nums text-[#c4c4cc]">05:08</span>
+                    <span class="justify-self-end inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-1 text-[7px] font-medium text-emerald-400"><span class="h-1 w-1 rounded-full bg-emerald-400"></span>Yanıtlandı</span>
+                  </div>
+                  <div class="grid grid-cols-[minmax(0,1fr)_42px_82px] items-center gap-2 rounded-[9px] px-2 py-1.5 transition-colors hover:bg-white/[0.03]">
+                    <div class="flex min-w-0 items-center gap-2">
+                      <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-fuchsia-500/15 text-[8px] font-semibold text-fuchsia-300">EM</span>
+                      <div class="min-w-0">
+                        <div class="flex min-w-0 items-center gap-1.5"><span class="shrink-0 text-[7px] text-[#71717a]">#EMK-4818</span><span class="truncate text-[9px] font-medium text-[#e4e4e7]">Teknik Servis</span></div>
+                        <div class="mt-0.5 truncate text-[8px] text-[#8a8f98]">Eyser Mert</div>
+                      </div>
+                    </div>
+                    <span class="text-right text-[8.5px] font-medium tabular-nums text-[#c4c4cc]">00:36</span>
+                    <span class="justify-self-end inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-1.5 py-1 text-[7px] font-medium text-emerald-400"><span class="h-1 w-1 rounded-full bg-emerald-400"></span>Yanıtlandı</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card hidden sm:block absolute -right-3 top-[9%] w-[178px] rounded-[13px] bg-[#141418] border border-[#2a2a33] p-3.5 text-[#f4f4f5]">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10.5px] font-medium text-[#e4e4e7]">Çağrı Dağılımı</span>
+              <span class="text-[8px] text-[#8a8f98] border border-[#2a2a33] rounded px-1.5 py-0.5">Aylık</span>
+            </div>
+            <div class="relative flex items-center justify-center mt-1 mb-2">
+              <svg class="w-[144px] h-[82px]" viewBox="0 0 160 92" fill="none" aria-hidden="true">
+                <path d="M 18 82 A 62 62 0 0 1 142 82" stroke="#25252e" stroke-width="16" stroke-linecap="round" />
+                <g class="gauge-arcs">
+                  <path d="M 18 82 A 62 62 0 0 1 62 23" stroke="#4f46e5" stroke-width="16" stroke-linecap="round" />
+                  <path d="M 70 21 A 62 62 0 0 1 118 33" stroke="#7c3aed" stroke-width="16" stroke-linecap="round" />
+                  <path d="M 126 40 A 62 62 0 0 1 142 82" stroke="#60a5fa" stroke-width="16" stroke-linecap="round" />
+                </g>
+              </svg>
+              <div class="absolute bottom-1 text-center">
+                <div class="text-[7.5px] text-[#8a8f98]">Toplam</div>
+                <div class="text-[14px] font-semibold tracking-tight text-[#f4f4f5] leading-tight tabular-nums">6.248</div>
+              </div>
+            </div>
+            <div class="space-y-1 text-[9px]">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[#a1a1aa]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#4f46e5]"></span>Gelen Çağrı
+                </span>
+                <span class="text-[#e4e4e7] font-medium tabular-nums">3.840</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[#a1a1aa]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#7c3aed]"></span>Giden Çağrı
+                </span>
+                <span class="text-[#e4e4e7] font-medium tabular-nums">1.658</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[#a1a1aa]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#60a5fa]"></span>İç Hat
+                </span>
+                <span class="text-[#e4e4e7] font-medium tabular-nums">750</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="w-full max-w-[440px] rounded-[16px] bg-[#121215] p-6 text-[#f4f4f5] shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="privacy-title" class="text-[16px] font-semibold">Gizlilik Politikası</h3>
+        <button id="close-privacy" type="button" class="text-[#71717a] hover:text-[#f4f4f5] p-1 focus:outline-none" aria-label="Kapat">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-[13px] text-[#a1a1aa] leading-relaxed mb-4">
+        Emko Santral panelinde kullanılan e-posta ve oturum verileri yalnızca kimlik doğrulama amacıyla işlenir. Bu önizleme sürümünde gerçek bir sunucuya veri gönderilmez.
+      </p>
+      <div class="flex justify-end">
+        <button id="ok-privacy" type="button" class="btn-primary px-4 py-2 text-[13px] font-medium">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="toast toast-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-4 py-3 rounded-lg bg-[#18181c] text-[#f4f4f5] text-[13px] font-medium shadow-2xl flex items-center gap-2.5 border border-[#2e2e36]"
+  >
+    <svg id="toast-icon" class="w-4 h-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+    <span id="toast-text">İşlem tamamlandı.</span>
+  </div>
+
+  <script>
+    (function () {
+      const views = {
+        signin: document.getElementById('view-signin'),
+        forgot: document.getElementById('view-forgot'),
+      };
+
+      const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+      let toastTimer = null;
+
+      function showToast(message, isError = false) {
+        toastText.textContent = message;
+        if (isError) {
+          toastEl.style.backgroundColor = '#450a0a';
+          toastIcon.setAttribute('class', 'w-4 h-4 shrink-0 text-red-300');
+          toastIcon.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
+        } else {
+          toastEl.style.backgroundColor = '#18181c';
+          toastIcon.setAttribute('class', 'w-4 h-4 shrink-0 text-emerald-400');
+          toastIcon.innerHTML = '<path d="M20 6 9 17l-5-5" />';
+        }
+        toastEl.classList.remove('toast-hidden');
+        toastEl.classList.add('toast-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('toast-visible');
+          toastEl.classList.add('toast-hidden');
+        }, 3200);
+      }
+
+      let currentView = 'signin';
+      let isSwitching = false;
+
+      function switchView(target) {
+        if (target === currentView || isSwitching) return;
+        isSwitching = true;
+        clearErrors();
+
+        const outgoing = views[currentView];
+        const incoming = views[target];
+        const forward = target === 'forgot';
+
+        [outgoing, incoming].forEach((el) => {
+          el.classList.remove('view-in-right', 'view-in-left', 'view-out-left', 'view-out-right');
+        });
+
+        outgoing.classList.add(forward ? 'view-out-left' : 'view-out-right');
+
+        setTimeout(() => {
+          outgoing.classList.add('hidden');
+          outgoing.classList.remove('view-out-left', 'view-out-right');
+
+          if (target === 'signin') incoming.classList.add('suppress-enter-up');
+          incoming.classList.remove('hidden');
+          void incoming.offsetWidth;
+          incoming.classList.add(forward ? 'view-in-right' : 'view-in-left');
+
+          const firstInput = incoming.querySelector('input');
+          if (firstInput) firstInput.focus({ preventScroll: true });
+
+          currentView = target;
+          isSwitching = false;
+        }, 175);
+      }
+
+      function clearErrors() {
+        document.querySelectorAll('.input-shell.has-error').forEach((el) => el.classList.remove('has-error'));
+        document.querySelectorAll('p[id$="-error"]').forEach((el) => {
+          el.textContent = '';
+          el.classList.add('hidden');
+        });
+      }
+
+      function setFieldError(inputId, errorId, message) {
+        const input = document.getElementById(inputId);
+        const error = document.getElementById(errorId);
+        if (input && input.closest('.input-shell')) {
+          input.closest('.input-shell').classList.add('has-error');
+        }
+        if (error) {
+          error.textContent = message;
+          error.classList.remove('hidden');
+        }
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      document.getElementById('go-forgot').addEventListener('click', () => switchView('forgot'));
+      document.getElementById('back-to-signin-from-forgot').addEventListener('click', () => switchView('signin'));
+
+      const privacyModal = document.getElementById('privacy-modal');
+      document.getElementById('open-privacy').addEventListener('click', () => {
+        privacyModal.classList.remove('hidden');
+        privacyModal.classList.remove('modal-open');
+        void privacyModal.offsetWidth;
+        privacyModal.classList.add('modal-open');
+      });
+      document.getElementById('close-privacy').addEventListener('click', () => privacyModal.classList.add('hidden'));
+      document.getElementById('ok-privacy').addEventListener('click', () => privacyModal.classList.add('hidden'));
+      privacyModal.addEventListener('click', (e) => {
+        if (e.target === privacyModal) privacyModal.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !privacyModal.classList.contains('hidden')) {
+          privacyModal.classList.add('hidden');
+        }
+      });
+
+      function bindPasswordToggle(btnId, inputId, iconId) {
+        const btn = document.getElementById(btnId);
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        btn.addEventListener('click', () => {
+          const showing = input.type === 'text';
+          input.type = showing ? 'password' : 'text';
+          if (showing) {
+            icon.innerHTML =
+              '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />' +
+              '<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />' +
+              '<path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />' +
+              '<line x1="2" x2="22" y1="2" y2="22" />';
+          } else {
+            icon.innerHTML =
+              '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />' +
+              '<circle cx="12" cy="12" r="3" />';
+          }
+        });
+      }
+
+      bindPasswordToggle('toggle-signin-password', 'signin-password', 'eye-icon-signin');
+
+      document.getElementById('signin-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+        const email = document.getElementById('signin-email').value.trim();
+        const password = document.getElementById('signin-password').value;
+        const remember = document.getElementById('remember-me').checked;
+        let ok = true;
+
+        if (!email || !isValidEmail(email)) {
+          setFieldError('signin-email', 'signin-email-error', 'Lütfen geçerli bir e-posta adresi girin.');
+          ok = false;
+        }
+        if (!password || password.length < 4) {
+          setFieldError('signin-password', 'signin-password-error', 'Lütfen şifrenizi girin.');
+          ok = false;
+        }
+        if (ok) {
+          showToast(remember
+            ? 'Oturum açık kalacak şekilde giriş yapıldı (önizleme).'
+            : 'Emko Santral paneline giriş yapıldı (önizleme).');
+        }
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrors();
+        const email = document.getElementById('forgot-email').value.trim();
+        if (!email || !isValidEmail(email)) {
+          setFieldError('forgot-email', 'forgot-email-error', 'Lütfen kayıtlı bir e-posta adresi girin.');
+          return;
+        }
+        showToast('Şifre sıfırlama bağlantısı gönderildi (önizleme).');
+      });
+    })();
+  </script>
+</body>
+</html>
